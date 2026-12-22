@@ -2,7 +2,16 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2D8DF">
+<meta name="description" content="Amelie's Physics Club: GCSE Physics revision, one topic at a time.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Physics Club">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Amelie's Physics Club</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -71,6 +80,7 @@ a { color: var(--blue); text-underline-offset: 3px; }
 
 /* header + wordmark */
 .top { background: var(--head); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+.top { padding-top: env(safe-area-inset-top); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
 .top-in { max-width: 1080px; margin: 0 auto; padding: var(--s3) var(--s4) var(--s2); display: grid; gap: var(--s2); }
 .brand { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); }
 .wordmark { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
@@ -82,7 +92,7 @@ nav.tabs a { flex: none; display: inline-flex; align-items: center; gap: 7px; pa
 nav.tabs a .ico { color: var(--rose); }
 nav.tabs a:hover { color: var(--ink); background: var(--powder); }
 nav.tabs a[aria-current="page"] { background: var(--ballet); color: var(--ink); }
-main { max-width: 1080px; margin: 0 auto; padding: var(--s6) var(--s4) var(--s7); }
+main { max-width: 1080px; margin: 0 auto; padding: var(--s6) max(var(--s4), env(safe-area-inset-right)) calc(var(--s7) + env(safe-area-inset-bottom)) max(var(--s4), env(safe-area-inset-left)); }
 .view { display: grid; gap: var(--s5); }
 .narrow { max-width: 780px; width: 100%; margin: 0 auto; }
 
@@ -284,6 +294,68 @@ legend { font-weight: 700; margin-bottom: var(--s2); }
 .opt { display: flex; gap: var(--s3); align-items: center; min-height: 44px; padding: 6px 12px; border: 1px solid var(--line); border-radius: var(--r-sm); }
 .opt input { width: 20px; height: 20px; accent-color: var(--blue); }
 
+/* area colours: each part of the site has its own soft colour; pink stays the home colour */
+.area-plan { --area: #F2D8DF; --area-mid: #E9BFCB; --area-ink: #8E3B5A; }
+.area-learn { --area: #DCE7F0; --area-mid: #B9CFE0; --area-ink: #34597A; }
+.area-practice { --area: #E7E0F3; --area-mid: #CBBFE6; --area-ink: #5A4787; }
+.area-exam { --area: #F5E6C6; --area-mid: #E6CC94; --area-ink: #7A5518; }
+.area-progress { --area: #E1EAD9; --area-mid: #BFD0B2; --area-ink: #44613E; }
+.area-resources { --area: #F6DED0; --area-mid: #E8BFA6; --area-ink: #874A2E; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .area-plan { --area: #4a3238; --area-mid: #6b4553; --area-ink: #f0b4c8; }
+  :root:not([data-theme="light"]) .area-learn { --area: #26323d; --area-mid: #3d5468; --area-ink: #a9cbe8; }
+  :root:not([data-theme="light"]) .area-practice { --area: #2f2a3d; --area-mid: #4a4166; --area-ink: #cbbff0; }
+  :root:not([data-theme="light"]) .area-exam { --area: #3a2f1e; --area-mid: #5e4a2a; --area-ink: #ecd29c; }
+  :root:not([data-theme="light"]) .area-progress { --area: #263024; --area-mid: #3e5039; --area-ink: #b9d6ad; }
+  :root:not([data-theme="light"]) .area-resources { --area: #3a2a22; --area-mid: #5e4234; --area-ink: #f0c2a6; }
+
+}
+:root[data-theme="dark"] .area-plan { --area: #4a3238; --area-mid: #6b4553; --area-ink: #f0b4c8; }
+  :root[data-theme="dark"] .area-learn { --area: #26323d; --area-mid: #3d5468; --area-ink: #a9cbe8; }
+  :root[data-theme="dark"] .area-practice { --area: #2f2a3d; --area-mid: #4a4166; --area-ink: #cbbff0; }
+  :root[data-theme="dark"] .area-exam { --area: #3a2f1e; --area-mid: #5e4a2a; --area-ink: #ecd29c; }
+  :root[data-theme="dark"] .area-progress { --area: #263024; --area-mid: #3e5039; --area-ink: #b9d6ad; }
+  :root[data-theme="dark"] .area-resources { --area: #3a2a22; --area-mid: #5e4234; --area-ink: #f0c2a6; }
+nav.tabs a[class*="area-"] .ico { color: var(--area-ink); }
+nav.tabs a[class*="area-"]:hover { background: var(--area); color: var(--ink); }
+nav.tabs a[class*="area-"][aria-current="page"] { background: var(--area); color: var(--ink); box-shadow: inset 0 -3px 0 var(--area-mid); }
+.area-band { display: inline-flex; align-items: center; gap: 8px; justify-self: start; background: var(--area); color: var(--area-ink); border-radius: 99px; padding: 6px 14px 6px 10px; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.view[class*="area-"] .card { border-top: 4px solid var(--area-mid); }
+.view[class*="area-"] .eyebrow { color: var(--area-ink); }
+.view[class*="area-"] .sec li a { background: var(--area); }
+.view[class*="area-"] .sec li a:hover { background: var(--area-mid); }
+.view[class*="area-"] .subnav a[aria-current="page"] { background: var(--area-ink); border-color: var(--area-ink); color: var(--surface); }
+.view.area-learn .vcard { background: var(--area); border-color: var(--area-mid); }
+.view.area-learn .eqcard .big { color: var(--area-ink); }
+.jump { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--s3); }
+.jump a { display: grid; gap: 4px; padding: var(--s4); border-radius: var(--r-md); background: var(--area); color: var(--ink); text-decoration: none; border: 1px solid var(--area-mid); min-height: 84px; }
+.jump a .ico { color: var(--area-ink); width: 22px; height: 22px; }
+.jump a b { font-family: var(--font-display); font-weight: 500; font-size: 1.1rem; }
+.jump a span { font-size: .85rem; color: var(--muted); }
+/* session steps each have their own colour */
+.stage[class*="area-"]::before { background: var(--area-mid); height: 6px; }
+.stage[class*="area-"] .stage-title .badge { background: var(--area); color: var(--area-ink); }
+.stage[class*="area-"] > .row .eyebrow { color: var(--area-ink); }
+.stepper li[class*="area-"] .dot { border-color: var(--area-mid); color: var(--area-ink); background: var(--surface); }
+.stepper li[class*="area-"] [aria-current="step"] .dot { background: var(--area); border-color: var(--area-ink); color: var(--area-ink); }
+.stepper li[class*="area-"] .seen .dot { background: var(--area); border-color: var(--area-mid); }
+
+/* search */
+.big-search { max-width: none; font-size: 1.15rem; min-height: 56px; padding: 14px 22px; border-color: var(--area-mid, var(--ballet)); }
+form[role="search"] .search { flex: 1; min-width: 200px; max-width: none; }
+.result mark { background: var(--area, var(--ballet)); color: inherit; border-radius: 4px; padding: 0 2px; }
+#searchBtn[aria-current="page"] { background: var(--ballet); }
+
+/* Pearl the cat */
+.pearl-cat svg { width: 100%; height: 100%; display: block; }
+.welcome-row { display: grid; grid-template-columns: 1fr auto; gap: var(--s4); align-items: end; }
+.welcome-row .pearl-cat { width: 120px; height: 120px; }
+.bubble { position: relative; background: var(--surface); border: 1px solid var(--ballet); border-radius: 18px; padding: 8px 14px; font-family: var(--font-hand); font-size: 1.3rem; color: var(--blue); justify-self: end; max-width: 220px; }
+.done-panel .pearl-cat { width: 140px; height: 140px; }
+.timer-note .pearl-cat { width: 56px; height: 56px; flex: none; }
+body.calm .pearl-cat, body.calm .bubble { display: none !important; }
+@media (max-width: 560px) { .welcome-row .pearl-cat { width: 88px; height: 88px; } .bubble { font-size: 1.15rem; } }
+
 /* rewards */
 .charm-reveal { display: grid; justify-items: center; gap: var(--s2); padding: var(--s4) var(--s5); border: 1px dashed var(--rose); border-radius: var(--r-lg); background: var(--powder); }
 .charm-reveal .charm { width: 96px; height: 96px; }
@@ -337,15 +409,15 @@ body.calm .today { grid-template-columns: 1fr; }
         <span class="bow" aria-hidden="true"><svg viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M30 18 C22 6 6 4 6 14 C6 24 22 24 30 20 Z"/><path d="M30 18 C38 6 54 4 54 14 C54 24 38 24 30 20 Z"/><path d="M28 21 L20 36 M32 21 L40 36"/><circle cx="30" cy="19" r="3.2" fill="currentColor"/></svg></span>
         <span><h1>Amelie's Physics Club</h1><small>Pretty notes · Big ideas</small></span>
       </a>
-      <button type="button" class="btn small" id="settingsBtn" aria-haspopup="dialog"><span class="ico" data-i="gear"></span>Settings</button>
+      <div class="row" style="gap:6px"><a class="btn small" href="#search" id="searchBtn"><span class="ico" data-i="search"></span>Search</a><button type="button" class="btn small" id="settingsBtn" aria-haspopup="dialog"><span class="ico" data-i="gear"></span>Settings</button></div>
     </div>
     <nav class="tabs" aria-label="Main">
-      <a href="#plan" data-nav="plan"><span class="ico" data-i="calendar"></span>My Study Plan</a>
-      <a href="#guide" data-nav="guide"><span class="ico" data-i="book"></span>Learn</a>
-      <a href="#practice" data-nav="practice"><span class="ico" data-i="pencil"></span>Practice</a>
-      <a href="#exam-prep" data-nav="exam-prep"><span class="ico" data-i="star"></span>Exam Prep</a>
-      <a href="#progress" data-nav="progress"><span class="ico" data-i="flower"></span>My Progress</a>
-      <a href="#resources" data-nav="resources"><span class="ico" data-i="ribbon"></span>Resources</a>
+      <a href="#plan" data-nav="plan" class="area-plan"><span class="ico" data-i="calendar"></span>My Study Plan</a>
+      <a href="#guide" data-nav="guide" class="area-learn"><span class="ico" data-i="book"></span>Learn</a>
+      <a href="#practice" data-nav="practice" class="area-practice"><span class="ico" data-i="pencil"></span>Practice</a>
+      <a href="#exam-prep" data-nav="exam-prep" class="area-exam"><span class="ico" data-i="star"></span>Exam Prep</a>
+      <a href="#progress" data-nav="progress" class="area-progress"><span class="ico" data-i="flower"></span>My Progress</a>
+      <a href="#resources" data-nav="resources" class="area-resources"><span class="ico" data-i="ribbon"></span>Resources</a>
     </nav>
   </div>
 </header>
@@ -418,6 +490,7 @@ const ICONS = {
   star: '<path d="M12 3.5l2.5 5.3 5.8.7-4.3 4 1.1 5.7L12 16.4l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/>',
   flower: '<circle cx="12" cy="10" r="2.2"/><path d="M12 7.8c-1.6-3.6 3.2-3.6 1.6 0M14.2 10c3.6-1.6 3.6 3.2 0 1.6M12 12.2c1.6 3.6-3.2 3.6-1.6 0M9.8 10c-3.6 1.6-3.6-3.2 0-1.6"/><path d="M12 13v8M12 18c-2-2-4-2-5-1M12 17c2-2 4-2 5-1"/>',
   ribbon: '<path d="M12 11C9 6 4 5 4 9s5 4 8 2zM12 11c3-5 8-6 8-2s-5 4-8 2z"/><path d="M11 12l-3 8M13 12l3 8"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
   heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
   coffee: '<path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3v3M12 3v3"/>'
 };
@@ -464,11 +537,11 @@ const CONF3 = {
 
 /* ============ state + persistence ============ */
 const LS = "amelie-physics-v1", LS_SET = "amelie-physics-settings";
-let state = { done: {}, conf: {}, papers: {}, order: {}, pos: {}, charms: {}, rewards: null };
+let state = { done: {}, conf: {}, papers: {}, order: {}, pos: {}, charms: {}, rewards: null, classTopics: [] };
 let settings = { ts: "normal", calm: false, read: false, sound: true, font: "club", rewards: true };
 function normConf(v) { if (typeof v === "number") return v <= 2 ? "help" : v === 3 ? "getting" : "got"; return CONF3[v] ? v : undefined; }
 function normalize(s) {
-  const out = { done: { ...(s.done || {}) }, conf: {}, papers: JSON.parse(JSON.stringify(s.papers || {})), order: JSON.parse(JSON.stringify(s.order || {})), pos: JSON.parse(JSON.stringify(s.pos || {})), charms: JSON.parse(JSON.stringify(s.charms || {})), rewards: Array.isArray(s.rewards) ? JSON.parse(JSON.stringify(s.rewards)) : null };
+  const out = { done: { ...(s.done || {}) }, conf: {}, papers: JSON.parse(JSON.stringify(s.papers || {})), order: JSON.parse(JSON.stringify(s.order || {})), pos: JSON.parse(JSON.stringify(s.pos || {})), charms: JSON.parse(JSON.stringify(s.charms || {})), rewards: Array.isArray(s.rewards) ? JSON.parse(JSON.stringify(s.rewards)) : null, classTopics: Array.isArray(s.classTopics) ? s.classTopics.filter(x => typeof x === "number").slice(0, 3) : [] };
   for (const [k, v] of Object.entries(s.conf || {})) { const c = normConf(v); if (c) out.conf[k] = c; }
   return out;
 }
@@ -597,7 +670,7 @@ function paintTimer(target) {
       h("span", { class: "sr" }, T.phase === "work" ? "focus time remaining" : "break time remaining"),
       h("button", { type: "button", class: "btn small", onclick: tToggle, "aria-label": label }, icon(T.run ? "pause" : "play"), T.run ? "Pause" : (T.phase === "work" ? "Start" : "Break")),
       (T.run || T.left !== 25 * 60 || T.phase !== "work") ? h("button", { type: "button", class: "btn small ghost", onclick: tReset }, "Reset") : null),
-    T.ended === "work" ? h("div", { class: "timer-note", role: "status" }, h("span", {}, "25 minutes done. Good time for a 5-minute break: your place is saved."), h("button", { type: "button", class: "btn small", onclick: tToggle }, icon("coffee"), "Start break")) : null,
+    T.ended === "work" ? h("div", { class: "timer-note", role: "status" }, pearlCat("nap"), h("span", {}, "25 minutes done. Pearl says: stretch, sip some water, and come back in 5. Your place is saved."), h("button", { type: "button", class: "btn small", onclick: tToggle }, icon("coffee"), "Start break")) : null,
     T.ended === "break" ? h("div", { class: "timer-note", role: "status" }, h("span", {}, "Break over. Carry on when you're ready, or stop here.")) : null].filter(Boolean));
 }
 
@@ -1054,6 +1127,21 @@ function diagramEl(id) {
   return box;
 }
 
+/* ============ Pearl, the Club's cat (original mascot) ============ */
+const PEARL_BODY = '<g stroke="#59434A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="100" cy="186" rx="52" ry="6" fill="#F2D8DF" stroke="none"/><path d="M134 176C170 178 182 146 164 128C156 120 146 126 150 134C154 140 162 140 162 134" fill="none"/><path d="M60 184C50 160 56 128 76 112C86 104 112 104 122 112C142 128 146 160 138 184Z" fill="#fff"/><path d="M64 66L58 30L90 50Z" fill="#fff"/><path d="M68 58L65 40L82 51Z" fill="#F2D8DF" stroke="none"/><path d="M110 50L140 30L134 66Z" fill="#fff"/><path d="M118 51L134 40L131 58Z" fill="#F2D8DF" stroke="none"/><ellipse cx="99" cy="78" rx="40" ry="33" fill="#fff"/>EYES<ellipse cx="80" cy="90" rx="6" ry="3.5" fill="#E9BFCB" stroke="none"/><ellipse cx="118" cy="90" rx="6" ry="3.5" fill="#E9BFCB" stroke="none"/><path d="M96 85L102 85L99 89Z" fill="#C58D9E" stroke-width="1.6"/><path d="M99 89Q96 94 92 92M99 89Q102 94 106 92" fill="none" stroke-width="2.2"/><path d="M74 86L52 82M74 90L52 92M124 86L146 82M124 90L146 92" stroke-width="1.6"/><ellipse cx="86" cy="182" rx="11" ry="6" fill="#fff"/><ellipse cx="112" cy="182" rx="11" ry="6" fill="#fff"/></g>';
+const PEARL_EXTRA = {
+  happy: '',
+  cheer: '<g fill="#E3A55A" stroke="none"><path d="M34 40l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/><path d="M166 52l2 5 5 .6-3.7 3.4.9 5-4.2-2.4-4.2 2.4.9-5-3.7-3.4 5-.6z"/><circle cx="40" cy="110" r="2.5"/><circle cx="168" cy="100" r="2.5"/></g>',
+  nap: '<g fill="none" stroke="#C58D9E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M150 30h12l-12 14h12M170 14h8l-8 10h8"/></g>'
+};
+function pearlCat(pose, label) {
+  const d = document.createElement("div"); d.className = "pearl-cat deco";
+  if (label) { d.setAttribute("role", "img"); d.setAttribute("aria-label", label); } else d.setAttribute("aria-hidden", "true");
+  const eyes = pose === "nap" ? '<path d="M80 80Q85 84 90 80M108 80Q113 84 118 80" fill="none"/>' : '<path d="M80 78Q85 72 90 78M108 78Q113 72 118 78" fill="none"/>';
+  d.innerHTML = '<svg viewBox="0 0 200 200">' + PEARL_BODY.replace("EYES", eyes) + (PEARL_EXTRA[pose] || "") + "</svg>";
+  return d;
+}
+
 /* ============ rewards: charms + reward shelf ============ */
 const CHARM_NAMES = { book: "Little book", cup: "Coffee cup", lamp: "Desk lamp", tulip: "Tulips", pearls: "Pearl necklace", bow: "Satin bow", headphones: "Headphones", record: "Record player", moon: "Moon and stars", notebook: "Notebook" };
 const DEFAULT_REWARDS = [
@@ -1144,15 +1232,200 @@ function charmCollection() {
     h("ol", { class: "charms" }, SESSIONS.map(s => h("li", {}, charmEl(state.charms[s.n], title(s.n))))));
 }
 
+/* ============ SEARCH: find what she's doing in class ============ */
+// Extra words teachers and textbooks use, mapped to topic sessions. Only points to existing content.
+const SEARCH_ALIASES = {
+  1: "units si units prefix prefixes kilo milli micro mega nano standard form conversion converting",
+  2: "rearranging equations equation sheet formula formulae subject of the formula calculations",
+  3: "energy stores energy transfer conservation of energy kinetic energy gpe gravitational potential energy work done closed system",
+  4: "elastic potential energy spring energy power watt",
+  5: "efficiency wasted energy dissipation insulation thermal conductivity sankey lubrication",
+  6: "specific heat capacity shc required practical rp1 heating a block",
+  7: "working scientifically practical skills variables accuracy precision resolution errors uncertainty anomaly mean rp2 thermal insulators insulation practical",
+  8: "energy resources renewable non renewable fossil fuels nuclear power wind solar hydroelectric tidal geothermal biofuel global warming",
+  9: "circuit symbols current charge potential difference voltage pd resistance ohms law ammeter voltmeter",
+  10: "series circuits parallel circuits resistors in series resistors in parallel rp3 resistance of a wire",
+  11: "iv characteristics i-v graphs filament lamp diode led ldr thermistor ohmic rp4",
+  12: "electrical power energy transfer appliances watts kilowatt",
+  13: "mains electricity ac dc alternating current direct current plug live neutral earth wire fuse national grid transformers",
+  14: "static electricity electrostatics charge electric field sparks",
+  15: "density states of matter solids liquids gases particle model rp5",
+  16: "internal energy changes of state latent heat specific latent heat melting boiling evaporating condensing heating curve",
+  17: "gas pressure particle motion in gases kinetic theory pressure and volume boyles law",
+  18: "atomic structure atoms nucleus protons neutrons electrons isotopes ions plum pudding rutherford alpha scattering bohr radioactive decay alpha beta gamma nuclear equations radioactivity",
+  19: "half life half-life activity becquerel count rate geiger contamination irradiation radioactivity",
+  20: "background radiation nuclear fission nuclear fusion chain reaction nuclear reactor control rods medical uses of radiation tracers radiotherapy",
+  23: "scalars vectors forces contact non contact weight mass gravity resultant force free body diagrams resolving forces",
+  24: "work done hookes law hooke springs elastic deformation inelastic limit of proportionality force extension rp6",
+  25: "moments levers gears turning effect pivot pressure in fluids upthrust floating sinking atmospheric pressure",
+  26: "speed velocity distance displacement acceleration distance time graphs velocity time graphs motion graphs",
+  27: "acceleration suvat terminal velocity falling objects free fall skydiver parachute air resistance drag",
+  28: "newtons laws newton's laws f=ma inertia newtons first law second law third law rp7 acceleration practical",
+  29: "stopping distance thinking distance braking distance reaction time momentum conservation of momentum collisions airbags crumple zones seatbelts car safety",
+  30: "waves transverse longitudinal amplitude wavelength frequency period wave speed wave equation ripple tank rp8",
+  31: "reflection refraction sound ultrasound echoes sonar seismic waves p waves s waves earthquakes hearing rp9",
+  32: "electromagnetic spectrum em spectrum em waves radio microwaves infrared visible light ultraviolet uv x rays gamma rays black body radiation rp10 leslie cube",
+  33: "lenses convex lens concave lens ray diagrams magnification real image virtual image visible light colour filters",
+  34: "magnetism magnets magnetic fields poles electromagnets solenoid motor effect flemings left hand rule electric motors loudspeakers",
+  35: "electromagnetic induction generator effect alternator dynamo microphone transformers step up step down",
+  36: "space physics solar system life cycle of stars main sequence red giant supernova orbits satellites red shift big bang dark matter universe"
+};
+// AQA 8463 section numbers, so "4.2" finds Electricity.
+const SPEC_SECTIONS = { "4.1": "Energy", "4.2": "Electricity", "4.3": "Particle model of matter", "4.4": "Atomic structure", "4.5": "Forces and motion", "4.6": "Waves", "4.7": "Magnetism and electromagnetism", "4.8": "Space physics" };
+function norm(t) { return String(t).toLowerCase().replace(/[’']/g, "").replace(/[²³]/g, "").replace(/[^a-z0-9.]+/g, " ").replace(/\s+/g, " ").trim(); }
+function editDist1(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0, j = 0, edits = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) { i++; j++; continue; }
+    if (++edits > 1) return false;
+    if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; }
+  }
+  return edits + (a.length - i) + (b.length - j) <= 1;
+}
+let SEARCH_INDEX = null;
+function buildIndex() {
+  const fields = n => {
+    const s = sess(n), c = content(n), e = enr(n), sec = secFor(n);
+    const eqs = (E.equations || []).filter(q => s.eq.includes(q.eq));
+    return [
+      [10, title(n) + " " + s.topic],
+      [8, SEARCH_ALIASES[n] || ""],
+      [7, (c.words || []).map(w => w[0]).join(" ")],
+      [5, s.eq.join(" ") + " " + eqs.map(q => q.name + " " + q.sym.map(x => x[1]).join(" ")).join(" ") + " " + (s.rp ? "required practical " + s.rp : "")],
+      [4, s.learn + " " + (e.objective || "") + " " + (e.objectives || []).join(" ") + " " + (sec ? sec.name : "")],
+      [2, c.ideas.join(" ") + " " + (c.words || []).map(w => w[1]).join(" ")],
+      [1, (c.qs || []).map(q => q[0]).join(" ")]
+    ].map(([wgt, text]) => { const t = norm(text); return { wgt, text: t, words: new Set(t.split(" ")) }; });
+  };
+  SEARCH_INDEX = GUIDE_ORDER().map(n => ({ n, fields: fields(n) }));
+}
+function tokenHits(tok, f) {
+  if (f.text.includes(tok)) return 1;
+  if (tok.length >= 5) for (const w of f.words) if (w.length >= 4 && editDist1(tok, w)) return 0.7;
+  return 0;
+}
+function searchTopics(q) {
+  if (!SEARCH_INDEX) buildIndex();
+  if (q.includes("=")) {
+    const compact = t => String(t).toLowerCase().replace(/[\s×*·]/g, "").replace(/²/g, "2").replace(/½/g, "1/2");
+    const qc = compact(q);
+    const hits = GUIDE_ORDER().filter(n => sess(n).eq.some(e => { const ec = compact(e); return ec.includes(qc) || qc.includes(ec); }));
+    if (hits.length) return hits.map((n, i) => ({ n, score: 100 - i }));
+  }
+  const nq = norm(q); if (!nq) return [];
+  const spec = nq.match(/^4\.[1-8]/);
+  if (spec) { const sec = SECTIONS.find(s => s.name === SPEC_SECTIONS[spec[0]]); return sec ? sec.ns.map((n, i) => ({ n, score: 100 - i })) : []; }
+  const toks = nq.split(" ").filter(t => t.length > 1 && !["the", "and", "of", "in", "a", "to", "on", "for", "what", "is", "about", "doing", "were"].includes(t));
+  if (!toks.length) return [];
+  const out = [];
+  for (const it of SEARCH_INDEX) {
+    let score = 0, all = true;
+    for (const tok of toks) {
+      let best = 0;
+      for (const f of it.fields) { const hit = tokenHits(tok, f); if (hit) best = Math.max(best, f.wgt * hit); }
+      if (!best) { all = false; break; }
+      score += best;
+    }
+    if (all) { if (it.fields[0].text.includes(nq) || it.fields[1].text.includes(nq)) score += 15; out.push({ n: it.n, score }); }
+  }
+  return out.sort((a, b) => b.score - a.score);
+}
+function snippetFor(n, q) {
+  const toks = norm(q).split(" ").filter(t => t.length > 2);
+  const c = content(n);
+  const pool = [...c.ideas, ...(c.words || []).map(([w, d]) => w + ": " + d)];
+  const hit = pool.find(t => toks.some(tok => norm(t).includes(tok)));
+  return hit || sess(n).learn;
+}
+function markText(text, q) {
+  const toks = norm(q).split(" ").filter(t => t.length > 2).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  if (!toks.length) return [text];
+  const re = new RegExp("(" + toks.join("|") + ")", "ig");
+  return text.split(re).map((part, i) => i % 2 ? h("mark", {}, part) : part);
+}
+function matchingWords(n, q) {
+  const toks = norm(q).split(" ").filter(t => t.length > 2);
+  return (content(n).words || []).filter(([w]) => toks.some(t => norm(w).includes(t))).map(([w]) => w);
+}
+function toggleClassTopic(n) {
+  const list = (state.classTopics || []).filter(x => x !== n);
+  if (!(state.classTopics || []).includes(n)) list.unshift(n);
+  state.classTopics = list.slice(0, 3); save(); render();
+}
+let searchQuery = "";
+function resultCard(n, q) {
+  const pinned = (state.classTopics || []).includes(n);
+  const sec = secFor(n), words = q ? matchingWords(n, q) : [];
+  return h("li", { class: "card tight result" },
+    h("div", { class: "row between" },
+      h("div", { class: "sec-top" }, motif(SECTION_MOTIF[sec.name], "deco"), h("div", {}, h("div", { class: "eyebrow" }, sec.name + " · Session " + n), h("h3", {}, title(n)))),
+      confChip(n)),
+    h("p", { class: "muted small" }, q ? markText(snippetFor(n, q), q) : sess(n).learn),
+    words.length ? h("div", { class: "row" }, words.map(w => h("span", { class: "chip eq" }, w))) : null,
+    h("div", { class: "row" },
+      h("a", { class: "btn small primary", href: "#topic-" + n }, icon("book"), "Read the notes"),
+      h("a", { class: "btn small", href: "#practice-" + n }, icon("pencil"), "Practise questions"),
+      h("a", { class: "btn small", href: "#session-" + n }, icon("play"), "Full session"),
+      h("button", { type: "button", class: "btn small ghost", "aria-pressed": String(pinned), onclick: () => toggleClassTopic(n) }, icon(pinned ? "check" : "heart"), pinned ? "Doing this in class" : "I'm doing this in class")));
+}
+function searchView() {
+  const v = h("div", { class: "view narrow" });
+  const results = h("div", { style: "display:grid;gap:12px" });
+  const status = h("p", { class: "small muted", role: "status", "aria-live": "polite" });
+  const input = h("input", { id: "searchInput", class: "search big-search", type: "search", value: searchQuery, placeholder: "e.g. momentum, half-life, circuits, 4.2", autocomplete: "off", "aria-describedby": "searchHelp",
+    oninput: e => { searchQuery = e.target.value; fill(); } });
+  function fill() {
+    const q = searchQuery.trim();
+    if (!q) {
+      status.textContent = "";
+      const pins = state.classTopics || [];
+      results.replaceChildren(
+        pins.length ? h("section", { style: "display:grid;gap:10px" }, h("h3", {}, "What you're doing in class"), h("ol", { class: "list" }, pins.map(n => resultCard(n, "")))) : null,
+        h("section", { style: "display:grid;gap:10px" }, h("h3", {}, "Try searching for"),
+          h("div", { class: "row" }, ["momentum", "half-life", "circuits", "waves", "density", "required practical", "4.5"].map(t => h("button", { type: "button", class: "btn small", onclick: () => { searchQuery = t; input.value = t; fill(); } }, t)))),
+        h("section", { style: "display:grid;gap:10px" }, h("h3", {}, "Or pick a section"),
+          h("div", { class: "row" }, SECTIONS.filter(s => s.name !== "Skills toolkit").map(s => { const code = Object.keys(SPEC_SECTIONS).find(k => SPEC_SECTIONS[k] === s.name); return h("button", { type: "button", class: "btn small", onclick: () => { searchQuery = code; input.value = code; fill(); } }, code + " " + s.name); }))));
+      return;
+    }
+    const found = searchTopics(q).slice(0, 12);
+    status.textContent = found.length ? plural(found.length, "topic") + " found" : "No topics found";
+    results.replaceChildren(found.length ? h("ol", { class: "list", style: "gap:12px" }, found.map(r => resultCard(r.n, q)))
+      : h("div", { class: "card tight" }, h("p", {}, "Nothing matched \u201c" + q + "\u201d yet."), h("p", { class: "small muted" }, "Try a shorter word, or a word from your class notes or textbook. You can also search by spec number, like 4.6 for Waves.")));
+  }
+  v.append(h("div", { style: "display:grid;gap:6px" }, h("h2", {}, "Find a topic"), h("p", { class: "hand" }, "What are you doing in class right now?")),
+    h("div", { style: "display:grid;gap:6px" }, h("label", { for: "searchInput", class: "sr" }, "Search topics"), input,
+      h("p", { id: "searchHelp", class: "small muted" }, "Type a topic, a key word or an equation. Small spelling slips are fine.")),
+    status, results);
+  fill();
+  if (lastKey !== "search") setTimeout(() => { const el = $("#searchInput"); if (el) { el.focus(); try { el.setSelectionRange(el.value.length, el.value.length); } catch (e) {} } }, 0);
+  return v;
+}
+function homeSearchCard() {
+  const pins = (state.classTopics || []).filter(n => GUIDE_ORDER().includes(n));
+  const go = () => { location.hash = "#search"; };
+  const input = h("input", { id: "homeSearch", class: "search", type: "search", placeholder: "Search a topic, e.g. momentum", autocomplete: "off", "aria-label": "Search for what you're doing in class",
+    onkeydown: e => { if (e.key === "Enter") { e.preventDefault(); searchQuery = e.target.value; go(); } } });
+  return h("section", { class: "card tight", "aria-labelledby": "classH" },
+    h("h3", { id: "classH" }, "Doing something in class?"),
+    pins.length ? h("div", { style: "display:grid;gap:8px" }, h("p", { class: "small muted" }, "You said you're doing this in class:"),
+      h("div", { class: "row" }, pins.map(n => h("a", { class: "btn small primary", href: "#topic-" + n }, icon("book"), title(n))))) : null,
+    h("form", { class: "row", role: "search", onsubmit: e => { e.preventDefault(); searchQuery = input.value; go(); } },
+      input, h("button", { type: "submit", class: "btn" }, icon("search"), "Search")));
+}
+
 /* ============ HOME (welcome) ============ */
 function homeView() {
   const v = h("div", { class: "view" });
   const nx = nextSession();
   const done = SESSIONS.filter(s => state.done[s.n]).length, total = SESSIONS.length;
   const hour = new Date().getHours();
-  v.append(h("section", { class: "welcome" },
-    h("h2", {}, "Hello, Amelie."),
-    h("p", { class: "hand" }, hour < 12 ? "Welcome to your little Physics Club. Good morning." : hour < 18 ? "Welcome to your little Physics Club." : "Welcome to your little Physics Club. Cosy evening study?")));
+  const pearlSays = nx && state.pos[nx] && state.pos[nx].stage > 0 ? "I saved your place!" : done === 0 ? "Ready when you are." : "Shall we do one more?";
+  v.append(h("section", { class: "welcome-row" },
+    h("div", { class: "welcome" },
+      h("h2", {}, "Hello, Amelie."),
+      h("p", { class: "hand" }, hour < 12 ? "Welcome to your little Physics Club. Good morning." : hour < 18 ? "Welcome to your little Physics Club." : "Welcome to your little Physics Club. Cosy evening study?")),
+    h("div", { style: "display:grid;justify-items:end;gap:6px" }, h("p", { class: "bubble" }, pearlSays), pearlCat("happy", "Pearl the cat"))));
   if (nx) {
     const s = sess(nx), w = weekOf(nx), pos = state.pos[nx];
     const resuming = pos && pos.stage > 0;
@@ -1175,11 +1448,15 @@ function homeView() {
     v.append(h("section", { class: "card today" }, h("div", { class: "today-body" }, h("div", { class: "eyebrow" }, "All 42 sessions complete"),
       h("h2", {}, "You've worked through the whole plan."), h("p", {}, "Keep practising with past papers in Exam Prep.")), h("div", { class: "arch" }, motif("bow"))));
   }
+  v.append(homeSearchCard());
   v.append(h("section", { class: "card tight optional", "aria-label": "Progress" },
     h("div", { class: "row between" }, h("span", {}, h("b", {}, done + " of " + total), " sessions complete"), h("a", { href: "#progress", class: "small" }, "See my progress")),
     h("div", { class: "bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(total), "aria-valuenow": String(done), "aria-label": "Sessions complete" }, h("span", { style: "width:" + (done / total * 100) + "%" })),
     h("p", { class: "hand", style: "font-size:1.25rem" }, done === 0 ? "One topic at a time." : "Look how far you've come. One topic at a time."),
     nextRewardLine() ? h("p", { class: "small rewards-ui" }, icon("heart"), " " + nextRewardLine() + " · ", h("a", { href: "#progress" }, "Reward shelf")) : null));
+  v.append(h("nav", { class: "jump optional", "aria-label": "Other parts of the Club" },
+    [["guide", "learn", "Learn", "Notes for every topic", "book"], ["practice", "practice", "Practice", "Questions by topic", "pencil"], ["exam-prep", "exam", "Exam Prep", "Tips and past papers", "star"], ["progress", "progress", "My Progress", "Charms and rewards", "flower"]]
+      .map(([href, a, t, s, ic]) => h("a", { href: "#" + href, class: "area-" + a }, icon(ic), h("b", {}, t), h("span", {}, s)))));
   return v;
 }
 
@@ -1262,12 +1539,12 @@ function examNav(cur) {
 
 /* ============ SESSION (six stages) ============ */
 const STAGES = [
-  { id: "learn", name: "What am I learning?", short: "Learn", icon: "book" },
-  { id: "understand", name: "Understand it", short: "Understand", icon: "bulb" },
-  { id: "example", name: "Worked example", short: "Example", icon: "steps" },
-  { id: "turn", name: "Your turn", short: "Your turn", icon: "pencil" },
-  { id: "watch", name: "Exam watch", short: "Exam watch", icon: "alert" },
-  { id: "check", name: "Check your understanding", short: "Check", icon: "check" }
+  { id: "learn", name: "What am I learning?", short: "Learn", icon: "book", area: "plan" },
+  { id: "understand", name: "Understand it", short: "Understand", icon: "bulb", area: "learn" },
+  { id: "example", name: "Worked example", short: "Example", icon: "steps", area: "resources" },
+  { id: "turn", name: "Your turn", short: "Your turn", icon: "pencil", area: "practice" },
+  { id: "watch", name: "Exam watch", short: "Exam watch", icon: "alert", area: "exam" },
+  { id: "check", name: "Check your understanding", short: "Check", icon: "check", area: "progress" }
 ];
 function stagesFor(n) { return isPaperSession(n) ? [{ ...STAGES[0], name: "What to do" }, STAGES[5]] : STAGES; }
 let ui = { n: null, stage: 0, chunk: 1, exStep: 0, q: 0, qs: {}, complete: false };
@@ -1290,7 +1567,7 @@ function sessionView(n, start) {
   const s = sess(n), st = stagesFor(n);
   if (ui.complete) return completeView(n);
   const stage = st[ui.stage];
-  const card = h("section", { class: "card stage", id: "stageCard", tabindex: "-1", "aria-labelledby": "stageH" });
+  const card = h("section", { class: "card stage area-" + stage.area, id: "stageCard", tabindex: "-1", "aria-labelledby": "stageH" });
   const body = h("div", { style: "display:grid;gap:24px" });
   card.append(
     h("div", { class: "row between" },
@@ -1311,7 +1588,7 @@ function sessionView(n, start) {
         h("span", { class: "small muted" }, (isPaperSession(n) ? "About 50 minutes" : "About 25 minutes") + " · " + weekOf(n).label)),
       timerEl()),
     h("nav", { "aria-label": "Session steps" }, h("ol", { class: "stepper", style: "--n:" + st.length },
-      st.map((x, i) => h("li", {}, h("button", { type: "button", class: i < ui.stage ? "seen" : "", "aria-current": i === ui.stage ? "step" : null, onclick: () => goStage(i) },
+      st.map((x, i) => h("li", { class: "area-" + x.area }, h("button", { type: "button", class: i < ui.stage ? "seen" : "", "aria-current": i === ui.stage ? "step" : null, onclick: () => goStage(i) },
         h("span", { class: "dot" }, i < ui.stage ? icon("check") : icon(x.icon)), h("span", { class: "lbl" }, x.short)))))),
     card);
 }
@@ -1438,6 +1715,7 @@ function stCheck(n, body) {
 function completeView(n) {
   const nx = nextSession(); const done = SESSIONS.filter(s => state.done[s.n]).length;
   return h("div", { class: "view narrow" }, h("section", { class: "card done-panel", "aria-live": "polite" },
+    pearlCat("cheer", "Pearl the cat, celebrating"),
     h("div", { class: "big-tick" }, icon("check")),
     h("h2", {}, "You've completed this session."),
     h("p", { class: "hand" }, "Little by little, it all adds up."),
@@ -1574,7 +1852,7 @@ function currentRoute() {
   if ((m = hs.match(/^session-(\d+)$/)) && Number(m[1]) >= 1 && Number(m[1]) <= SESSIONS.length) return { view: "session", n: Number(m[1]), nav: "plan" };
   if ((m = hs.match(/^practice-(\d+)$/)) && GUIDE_ORDER().includes(Number(m[1]))) return { view: "session", n: Number(m[1]), nav: "practice", start: 3 };
   if ((m = hs.match(/^topic-(\d+)$/)) && GUIDE_ORDER().includes(Number(m[1]))) return { view: "topic", n: Number(m[1]), nav: "guide" };
-  const map = { home: null, plan: "plan", guide: "guide", vocabulary: "guide", equations: "guide", practice: "practice", "exam-prep": "exam-prep", "exam-tips": "exam-prep", "question-decoder": "exam-prep", "past-papers": "exam-prep", progress: "progress", resources: "resources", "how-to-study": "resources" };
+  const map = { home: null, search: "search", plan: "plan", guide: "guide", vocabulary: "guide", equations: "guide", practice: "practice", "exam-prep": "exam-prep", "exam-tips": "exam-prep", "question-decoder": "exam-prep", "past-papers": "exam-prep", progress: "progress", resources: "resources", "how-to-study": "resources" };
   if (hs === "exam-prep") return { view: "exam-tips", nav: "exam-prep" };
   if (hs === "edit-rewards") { editingRewards = true; settings.rewards = true; applySettings(); return { view: "progress", nav: "progress" }; }
   return (hs in map) ? { view: hs, nav: map[hs] } : { view: "home", nav: null };
@@ -1589,6 +1867,7 @@ function render() {
   switch (r.view) {
     case "session": el = sessionView(r.n, r.start); break;
     case "plan": el = planView(); break;
+    case "search": el = searchView(); break;
     case "practice": el = practiceView(); break;
     case "progress": el = progressView(); break;
     case "question-decoder": el = decoderView(); break;
@@ -1602,13 +1881,24 @@ function render() {
     case "resources": el = resourcesView(); break;
     default: el = homeView();
   }
+  const AREA = { search: ["learn", "Search", "search"], plan: ["plan", "My Study Plan", "calendar"], guide: ["learn", "Learn", "book"], practice: ["practice", "Practice", "pencil"], "exam-prep": ["exam", "Exam Prep", "star"], progress: ["progress", "My Progress", "flower"], resources: ["resources", "Resources", "ribbon"] };
+  if (r.view === "home") el.classList.add("area-plan");
+  else if (r.view !== "session" && AREA[r.nav]) { const [a, label, ic] = AREA[r.nav]; el.classList.add("area-" + a); el.prepend(h("div", { class: "area-band" }, icon(ic), label)); }
   const active = document.activeElement && document.activeElement.id;
   $("#view").replaceWith(Object.assign(el, { id: "view" }));
   document.querySelectorAll("nav.tabs a").forEach(a => { if (a.dataset.nav === r.nav) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  const sb = $("#searchBtn"); if (sb) { if (r.view === "search") sb.setAttribute("aria-current", "page"); else sb.removeAttribute("aria-current"); }
   if (active) { const again = document.getElementById(active); if (again && again.tagName === "INPUT") { again.focus(); try { const L = again.value.length; again.setSelectionRange(L, L); } catch (e) {} } }
   if (key !== lastKey) { lastKey = key; window.scrollTo(0, 0); }
 }
 window.addEventListener("hashchange", () => { if (canSpeak) try { speechSynthesis.cancel(); } catch (e) {} render(); });
+
+/* ============ installable app: offline support (only where allowed, e.g. GitHub Pages) ============ */
+try {
+  if ("serviceWorker" in navigator && location.protocol === "https:" && window.top === window.self) {
+    window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
+  }
+} catch (e) {}
 
 /* ============ boot ============ */
 Promise.all(["data.json", "content.json", "enrich.json"].map(f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.json(); })))
